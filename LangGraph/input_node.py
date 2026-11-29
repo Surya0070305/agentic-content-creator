@@ -51,13 +51,13 @@ def input_checks(State):
 
     if len(user_input)<5:
         return {
-            'error':'the input is under lenght, the user needs to give more defined way '
+            'error':'Your request is too short. Please use at least 5 words.'
         }
 
 
     if len(user_input)>50:
         return {
-            'error':'The user input is huge, can the user be more specific rather than more descriptive'
+            'error':'The user input is huge which is exceeding more than 50 words, can the user be more specific rather than more descriptive'
         }
 
 

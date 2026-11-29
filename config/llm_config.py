@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
 env_path = Path(__file__).parent.parent / "secrets.env"
-load_dotenv(env_path) # reads OPENAI_API_KEY from your .env file
+load_dotenv(env_path)
 #print('The current directory---->',load_dotenv('secrets.env'))
 openai_key=os.environ["OPEN_AI_KEY"]
 
@@ -16,7 +16,7 @@ try:
     model="gpt-4o-mini",
     temperature=0
     )
-    print('LLm  is initialized')
+    #print('LLm  is initialized')
 
 except Exception as e:
-    print(e)
+    raise RuntimeError('The LLM is not properly initialised. Please check the following LLM Initialisation---->') from e

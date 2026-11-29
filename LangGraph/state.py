@@ -13,8 +13,8 @@ class State(TypedDict):
     messages: Annotated[list, add_messages]
     route_decision:str
     route_reason:str
-    route_score:dict[str, float]
-    agent_params:dict[str, str]
+    #route_score:dict[str, float]
+    #agent_params:dict[str, str]
     output:str
     current_agent:str
     user_satisfaction:Literal['Satisfied','Unsatisfied']|None

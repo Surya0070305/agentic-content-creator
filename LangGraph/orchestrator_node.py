@@ -20,12 +20,12 @@ ROUTER_PROMPT = """You are a router. Read the user's request and pick one agent.
     - the request asks for both
     - the request is for a comment reply, caption, video script, or another platform
 
-Rule to mind if the request doesn’t name or clearly imply a blog or LinkedIn post, the answer is unclear, so the model stops guessing. 
+Rule to mind if the request does not name or clearly imply a blog or LinkedIn post, the answer is unclear, so the model stops guessing. 
 Request: {request}"""
 
 
 async def orchestrator_node(State):
-    user_request= State['messages'][-1]
+    user_request= State['messages'][-1].content.strip()
     prompt = ROUTER_PROMPT.format(request=user_request)
     decision= await router_llm.ainvoke(prompt)
     return {'route_decision': decision.agent,'route_reason':decision.reason}

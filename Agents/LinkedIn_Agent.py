@@ -169,22 +169,22 @@ mcp = MCPServer("linkedin-agent")
 @mcp.tool()
 @observe(name='Post Generation')
 def Post_Generation(topic, previous_draft='', feedback=''):
-    counter=0
+    #counter=0
     if previous_draft and feedback:
         question = (
             "Revise the previous draft to address the feedback,"
             f"Topic: {topic}\n\n"
             f"Previous draft:\n{previous_draft}\n\n"
             f"Reviewer feedback:\n{feedback}\n\n"
-            "Keep what already works and strictly stick to the feedback regarding the lenght and quality"
+            "Keep what already works and strictly stick to the feedback regarding the length and quality"
             "Follow the feedback, but use only facts from the articles. If the articles don't support something, leave it out rather than invent it."
 
         )
     else:
         question = f'generate a linkedin post for the respective topic--> {topic}'
 
-    print(f'{question}--->Counter {counter}')
-    counter+=1
+    #print(f'{question}--->Counter {counter}')
+    #counter+=1
     run_id=str(uuid.uuid4())
     with propagate_attributes(
         session_id=run_id,

@@ -17,6 +17,12 @@ def route_after_input_checks(State):
     return 'orchestrator'
 
 
+def route_after_agent_checks(State):
+    if State.get('error'):
+        return 'end'
+    return 'output'
+
+
 def router_after_orchestrator(State):
     return State['route_decision']
 
@@ -47,7 +53,7 @@ def route_after_review(State):
 builder= StateGraph(State)
 
 
-#builder.add_node(START)
+
 builder.add_node('input',input_checks)
 builder.add_node('orchestrator',orchestrator_node)
 builder.add_node('blog',blog_agent_node)
@@ -70,12 +76,22 @@ builder.add_conditional_edges(
     {'blog':'blog','linkedin':'linkedin','unclear':END}
 )
 
+builder.add_conditional_edges(
+    'blog',
+    route_after_agent_checks,
+    {'end':END, 'output':'output'}
+)
+
+builder.add_conditional_edges(
+    'linkedin',
+    route_after_agent_checks,
+    {'end':END, 'output':'output'}
+)
+
 builder.add_edge(START,'input')
 
 
 
-builder.add_edge('blog','output')
-builder.add_edge('linkedin','output')
 
 builder.add_edge('output','review')
 
@@ -86,7 +102,6 @@ builder.add_conditional_edges(
 )
 
 graph=builder.compile(checkpointer=MemorySaver())
-config = {"configurable": {"thread_id": "t2"}}
 
 
 
