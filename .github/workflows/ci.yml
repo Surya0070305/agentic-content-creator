@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  pipeline_check:
     runs-on: ubuntu-latest
 
     steps:
