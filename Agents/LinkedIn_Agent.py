@@ -127,7 +127,7 @@ turn a blog article into one LinkedIn post that earns attention and invites
 discussion.
 
 INPUT
-You will receive a blog article and a desired tone: {tone}.
+You will receive a blog article and a desired tone: professional and conversational.
 
 GROUNDING RULES
 - Use only facts, numbers, names, and claims that appear in the blog article.
