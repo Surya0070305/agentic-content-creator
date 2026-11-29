@@ -176,19 +176,19 @@ mcp = MCPServer("blog-agent")
 @mcp.tool()
 @observe(name='Blog Generation')
 def blog_generation(topic, feedback='',previous_draft=''):
-    counter=0
+    #counter=0
     if feedback and previous_draft:
         question = (
             "Revise the previous draft to address the feedback,"
             f"Topic: {topic}\n\n"
             f"Previous draft:\n{previous_draft}\n\n"
             f"Reviewer feedback:\n{feedback}\n\n"
-            "Keep what already works and strictly stick to the feedback regarding the lenght and quality"
+            "Keep what already works and strictly stick to the feedback regarding the length and quality"
         )
     else:
         question = f'Give me a blog on the latest {topic}'
-    print(f'{question}--->Counter {counter}')
-    counter += 1
+    #print(f'{question}--->Counter {counter}')
+    #counter += 1
     run_id=str(uuid.uuid4())
     with propagate_attributes(
         session_id=run_id,

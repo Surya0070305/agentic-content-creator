@@ -12,7 +12,7 @@ async def blog_agent_node(State: State):
     if not user_request:
         return {
             'current_agent':current_agent,
-            'error':'No input recieved from router/orchestrator'
+            'error':'No input received from router/orchestrator'
         }
 
     topic=user_request
@@ -29,7 +29,7 @@ async def blog_agent_node(State: State):
     if not output:
         return {
             'current_agent':current_agent,
-            'error':'No output recieved from Blog Agent Tool'
+            'error':'No output received from Blog Agent Tool'
         }
 
     if 'error' in output:
