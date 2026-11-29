@@ -14,6 +14,32 @@ You type a request such as *"Write a blog post about electric vehicles in Indian
 4. **Checks the draft.** The output is screened again for toxicity, PII and NSFW content, and scored for **faithfulness** with RAGAS (how well the claims are backed by the sources it retrieved).
 5. **Waits for you.** The draft, its faithfulness score and any warnings appear in the UI. You approve it or ask for changes. Feedback goes back to the same agent, up to 5 revisions.
 
+## Business impact
+
+- **Time saved:** on average, a researched blog post takes a writer about 3.5 hours by hand, and a LinkedIn post about 45 minutes. With this app, either one takes about 15 minutes on average, human review included.
+- **Less manual effort:** research, reading the sources and writing the first draft are automated. The person only reviews and approves.
+- **Trustworthy output:** blog drafts score 0.93 to 1.0 for faithfulness. Anything below 0.8 is flagged, so less time goes on fact-checking.
+- **Predictable cost:** revisions are capped at 5, so no request can run up an open-ended API bill. On average, a first draft costs about $0.03 (about 1 cent of `gpt-4o-mini` tokens plus one SerpAPI search), and even a post that uses all 5 revisions stays under $0.15.
+- **LinkedIn quality:** grounding rules took LinkedIn faithfulness from 0.6 to 0.8, so posts stick to real, sourced facts.
+
+> [!NOTE]
+> **The time and cost figures are average estimates, not measurements.** They will vary from one creator to another, depending on how much research they usually do, how quickly they write and review, and how many revisions they ask for.
+>
+> - **Manual times** are typical figures for writers who research their own posts.
+> - **API costs** are worked out from `gpt-4o-mini` list prices, the 3-article × 6,000-token research cap and SerpAPI's paid-plan price per search.
+>
+> Langfuse traces show the exact token use and cost for each run.
+
+### What it takes off a creator's plate
+
+- **No more tab-hopping for research.** The agent finds recent news and reads the articles itself, so the creator doesn't have to search, open and skim a dozen sources.
+- **No blank page.** Every request starts from a sourced first draft, not an empty editor.
+- **No rewriting for each platform.** Blog and LinkedIn have their own agents, each writing in the length and style that fits the platform.
+- **Fewer made-up facts.** Claims are checked against the sources, and weak drafts are flagged before they reach an audience.
+- **Less risk of posting something harmful.** Toxic language, NSFW content and personal data (emails, phone numbers) are screened on the way in and on the way out.
+- **No endless back-and-forth.** Feedback goes straight to the agent that wrote the draft, and the 5-revision cap keeps each request short.
+- **The creator stays in charge.** Nothing is final until a person approves it, so the agents speed up the work without taking over the creator's voice or judgment.
+
 ## Architecture
 
 ```mermaid
